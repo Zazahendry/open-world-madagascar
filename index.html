@@ -205,6 +205,8 @@ for(const x of [-42,-28,-12,12,28,42]){
 }
 
 // VÉHICULES
+const traffic=[];
+
 function vehicle(x,z,color,type='car',rotation=0){
  const g=new THREE.Group();
  const bodyColor=mat(color);
@@ -242,7 +244,12 @@ function vehicle(x,z,color,type='car',rotation=0){
 
  g.position.set(x,0,z);
  g.rotation.y=rotation;
+ g.userData.axis=Math.abs(Math.sin(rotation))>.5?'x':'z';
+ g.userData.direction=rotation===Math.PI?-1:1;
+ g.userData.speed=type==='taxi'?4:5.5;
+
  scene.add(g);
+ traffic.push(g);
 }
 
 // TAXIS-BE ET VOITURES DANS LES AVENUES
