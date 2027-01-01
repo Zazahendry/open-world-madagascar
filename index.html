@@ -506,23 +506,18 @@ function animate(){
 
  if(mixer)mixer.update(dt);
 
- // CIRCULATION DES VÉHICULES
- for(const car of traffic){
-  const axis=car.userData.axis;
-  const direction=car.userData.direction;
-  const speed=car.userData.speed;
 
-  if(axis==='z'){
-   car.position.z+=direction*speed*dt;
-   if(car.position.z>55)car.position.z=-55;
-   if(car.position.z<-55)car.position.z=55;
-  }else{
-   car.position.x+=direction*speed*dt;
-   if(car.position.x>55)car.position.x=-55;
-   if(car.position.x<-55)car.position.x=55;
+ // CIRCULATION DES VÉHICULES
+ for(let i=0;i<traffic.length;i++){
+  const car=traffic[i];
+  const speed=car.userData.speed || 5;
+
+  car.position.x += speed*dt;
+
+  if(car.position.x>55){
+   car.position.x=-55;
   }
  }
-
  
  player.position.x=THREE.MathUtils.clamp(player.position.x,-45,45);
  player.position.z=THREE.MathUtils.clamp(player.position.z,-45,45);
