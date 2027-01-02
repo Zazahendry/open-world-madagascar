@@ -310,7 +310,8 @@ vehicle(22,-5,0x3977a5,'car',Math.PI/2);
 vehicle(5,34,0xb83d32,'car',0);
 vehicle(-5,-34,0xeeeeee,'car',Math.PI);
 
-// LAMPADAIRES
+
+ // LAMPADAIRES
 function streetLight(x,z){
  const pole=mat(0x41484d);
  const p=new THREE.Mesh(
@@ -318,7 +319,10 @@ function streetLight(x,z){
  );
  p.position.set(x,2.5,z);
  scene.add(p);
- const arm=box(1.2,.09,.09,pole,x+(x>0?-.5:.5),4.9,z);
+
+ const side=x>0?-1:1;
+ const arm=box(1.2,.09,.09,pole,x+side*.5,4.9,z);
+
  const lamp=new THREE.Mesh(
   new THREE.SphereGeometry(.22,8,8),
   mat(0xffe5a1)
@@ -326,13 +330,15 @@ function streetLight(x,z){
  lamp.position.set(arm.position.x,4.8,z);
  scene.add(lamp);
 }
+
+// Lampadaires éloignés des façades
 for(const z of [-40,-20,20,40]){
- streetLight(-11,z);
- streetLight(11,z);
+ streetLight(-22,z);
+ streetLight(22,z);
 }
 for(const x of [-40,-20,20,40]){
- streetLight(x,-11);
- streetLight(x,11);
+ streetLight(x,-22);
+ streetLight(x,22);
 }
 
 // PERSONNAGE ET MODÈLE 3D
