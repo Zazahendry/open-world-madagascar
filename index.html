@@ -311,8 +311,9 @@ vehicle(5,34,0xb83d32,'car',0);
 vehicle(-5,-34,0xeeeeee,'car',Math.PI);
 
 
+
  // LAMPADAIRES
-function streetLight(x,z){
+function streetLight(x,z,axis='x'){
  const pole=mat(0x41484d);
  const p=new THREE.Mesh(
   new THREE.CylinderGeometry(.07,.1,5,8),pole
@@ -320,15 +321,36 @@ function streetLight(x,z){
  p.position.set(x,2.5,z);
  scene.add(p);
 
- const side=x>0?-1:1;
- const arm=box(1.2,.09,.09,pole,x+side*.5,4.9,z);
+ let armX=x;
+ let armZ=z;
+
+ if(axis==='x'){
+  armX=x+(x>0?-0.5:0.5);
+ }else{
+  armZ=z+(z>0?-0.5:0.5);
+ }
+
+ box(1.2,.09,.09,pole,armX,4.9,armZ);
 
  const lamp=new THREE.Mesh(
   new THREE.SphereGeometry(.22,8,8),
   mat(0xffe5a1)
  );
- lamp.position.set(arm.position.x,4.8,z);
+
+ lamp.position.set(armX,4.8,armZ);
  scene.add(lamp);
+}
+
+// Trottoirs des deux côtés
+for(const z of [-26,0,26]){
+ streetLight(-10.5,z,'x');
+ streetLight(10.5,z,'x');
+}
+
+// Trottoirs des deux autres côtés
+for(const x of [-26,0,26]){
+ streetLight(x,-10.5,'z');
+ streetLight(x,10.5,'z');
 }
 
 // Lampadaires éloignés des façades
